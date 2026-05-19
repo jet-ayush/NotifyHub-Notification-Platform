@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NotifyHub</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>NotifyHub</h1>
+          <p id="summary">Loading notifications...</p>
+        </div>
+        <button id="refresh-button" class="icon-button" type="button" title="Refresh">
+          Refresh
+        </button>
+      </header>
+
+      <section class="workspace">
+        <form id="notification-form" class="panel">
+          <div class="panel-header">
+            <h2>Send Notification</h2>
+          </div>
+
+          <label>
+            Channel
+            <select id="channel" name="channel">
+              <option value="email">Email</option>
+              <option value="sms">SMS</option>
+              <option value="webhook">Webhook</option>
+              <option value="in_app">In-app</option>
+            </select>
+          </label>
+
+          <label>
+            Recipient
+            <input id="recipient" name="recipient" type="text" required />
+          </label>
+
+          <label>
+            Subject
+            <input id="subject" name="subject" type="text" />
+          </label>
+
+          <label>
+            Body
+            <textarea id="body" name="body" rows="5" required></textarea>
+          </label>
+
+          <div class="grid-two">
+            <label>
+              Priority
+              <input id="priority" name="priority" type="number" min="1" max="9" value="5" />
+            </label>
+            <label>
+              Max attempts
+              <input id="max-attempts" name="max_attempts" type="number" min="1" max="10" value="3" />
+            </label>
+          </div>
+
+          <label>
+            Schedule
+            <select id="schedule-mode" name="schedule_mode">
+              <option value="now">Now</option>
+              <option value="delay">Delay</option>
+              <option value="run_at">Run at</option>
+            </select>
+          </label>
+
+          <div id="delay-row" class="hidden">
+            <label>
+              Delay seconds
+              <input id="delay-seconds" name="delay_seconds" type="number" min="0" value="60" />
+            </label>
+          </div>
+
+          <div id="run-at-row" class="hidden">
+            <label>
+              Run at
+              <input id="run-at" name="run_at" type="datetime-local" />
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">Create</button>
+          <p id="form-message" class="message"></p>
+        </form>
+
+        <section class="panel list-panel">
+          <div class="panel-header">
+            <h2>Notifications</h2>
+            <span id="last-updated"></span>
+          </div>
+          <div id="notification-list" class="notification-list"></div>
+        </section>
+      </section>
+
+      <section class="panel attempts-panel">
+        <div class="panel-header">
+          <h2>Attempts</h2>
+          <span id="selected-notification">Select a notification</span>
+        </div>
+        <div id="attempt-list" class="attempt-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
